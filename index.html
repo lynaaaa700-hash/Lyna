@@ -1,0 +1,363 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Love Me Valentine 💗</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #101d25;
+  font-family: "Trebuchet MS", Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.card {
+  background: white;
+  width: 90%;
+  max-width: 580px;
+  min-height: 400px;
+  padding: 25px 12px;
+  text-align: center;
+  position: relative;
+}
+
+.bear-scene {
+  width: 300px;
+  max-width: 100%;
+  height: 210px;
+  margin: 0 auto 5px;
+  position: relative;
+}
+
+.bear-scene svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.left-bear {
+  animation: leftMove 3s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.right-bear {
+  animation: rightMove 3s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes leftMove {
+  0%, 15% { transform: translateX(-12px); }
+  45%, 75% { transform: translateX(7px) rotate(3deg); }
+  100% { transform: translateX(-12px); }
+}
+
+@keyframes rightMove {
+  0%, 15% { transform: translateX(12px); }
+  45%, 75% { transform: translateX(-7px) rotate(-3deg); }
+  100% { transform: translateX(12px); }
+}
+
+.speech {
+  position: absolute;
+  top: 4px;
+  left: 57%;
+  background: white;
+  border: 1px solid #aaa;
+  border-radius: 50%;
+  padding: 7px;
+  font-size: 9px;
+  color: #555;
+  animation: bubble 2s infinite;
+}
+
+@keyframes bubble {
+  50% { transform: translateY(-5px); }
+}
+
+.question {
+  font-size: clamp(21px, 5vw, 32px);
+  font-weight: bold;
+  color: #111;
+  margin: 12px 0 22px;
+  line-height: 1.35;
+}
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  min-height: 45px;
+}
+
+.btn {
+  background: #f45b96;
+  color: white;
+  border: none;
+  border-radius: 30px;
+  padding: 11px 23px;
+  font-size: 16px;
+  cursor: pointer;
+  box-shadow: 0 3px 9px #f45b9633;
+  transition: transform .2s;
+}
+
+.btn:hover {
+  transform: scale(1.08);
+}
+
+#no {
+  background: #f45b96;
+}
+
+#answer {
+  display: none;
+  font-size: 23px;
+  font-weight: bold;
+  color: #111;
+  margin-top: 5px;
+}
+
+#success {
+  display: none;
+}
+
+#success .bear-scene {
+  height: 230px;
+}
+
+#success h2 {
+  font-size: 25px;
+  color: #111;
+}
+
+#success p {
+  color: #f45b96;
+  font-size: 17px;
+}
+
+.heart {
+  animation: floatHeart 1.5s infinite;
+  transform-origin: center;
+}
+
+@keyframes floatHeart {
+  50% { transform: translateY(-10px) scale(1.2); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+  <!-- QUESTION SCREEN -->
+  <div id="main">
+
+    <div class="bear-scene">
+
+      <div class="speech">Reply me ♡</div>
+
+      <svg viewBox="0 0 300 210"
+           xmlns="http://www.w3.org/2000/svg">
+
+        <!-- Brown bear -->
+        <g class="left-bear">
+
+          <ellipse cx="112" cy="179" rx="57" ry="43"
+                   fill="#bd805c"/>
+
+          <circle cx="67" cy="55" r="12"
+                  fill="#68402f"/>
+          <circle cx="67" cy="55" r="7"
+                  fill="#dba17c"/>
+
+          <circle cx="155" cy="55" r="12"
+                  fill="#68402f"/>
+          <circle cx="155" cy="55" r="7"
+                  fill="#dba17c"/>
+
+          <ellipse cx="111" cy="111" rx="66" ry="61"
+                   fill="#d99b73"
+                   stroke="#754b38" stroke-width="3"/>
+
+          <ellipse cx="77" cy="126" rx="12" ry="12"
+                   fill="#f7c77c"/>
+
+          <ellipse cx="145" cy="126" rx="12" ry="12"
+                   fill="#f7c77c"/>
+
+          <ellipse cx="92" cy="108" rx="4" ry="6"
+                   fill="#59382e"/>
+          <ellipse cx="133" cy="108" rx="4" ry="6"
+                   fill="#59382e"/>
+
+          <ellipse cx="112" cy="123" rx="11" ry="8"
+                   fill="#f0c5a1"/>
+
+          <path d="M106 125 Q112 133 119 125"
+                fill="none" stroke="#59382e"
+                stroke-width="2" stroke-linecap="round"/>
+
+          <!-- Mug -->
+          <rect x="111" y="154" width="28" height="30"
+                rx="5" fill="#77c9e8"/>
+          <path d="M139 160 Q157 158 148 174 L139 174"
+                fill="none" stroke="#77c9e8"
+                stroke-width="5"/>
+          <path d="M116 162 L134 162"
+                stroke="white" stroke-width="2"/>
+
+        </g>
+
+        <!-- White bear -->
+        <g class="right-bear">
+
+          <ellipse cx="207" cy="173" rx="51" ry="47"
+                   fill="#fffdfc"
+                   stroke="#555" stroke-width="2"/>
+
+          <circle cx="174" cy="48" r="12"
+                  fill="#68402f"/>
+          <circle cx="174" cy="48" r="7"
+                  fill="#fff"/>
+
+          <circle cx="249" cy="48" r="12"
+                  fill="#68402f"/>
+          <circle cx="249" cy="48" r="7"
+                  fill="#fff"/>
+
+          <ellipse cx="211" cy="108" rx="52" ry="57"
+                   fill="#fffdfc"
+                   stroke="#555" stroke-width="2"/>
+
+          <ellipse cx="184" cy="125" rx="11" ry="9"
+                   fill="#ffc5c5"/>
+          <ellipse cx="239" cy="125" rx="11" ry="9"
+                   fill="#ffc5c5"/>
+
+          <ellipse cx="193" cy="106" rx="3.5" ry="5"
+                   fill="#333"/>
+          <ellipse cx="226" cy="106" rx="3.5" ry="5"
+                   fill="#333"/>
+
+          <ellipse cx="210" cy="119" rx="8" ry="6"
+                   fill="#f5b4b4"/>
+
+          <path d="M205 123 Q211 130 217 123"
+                fill="none" stroke="#555"
+                stroke-width="2" stroke-linecap="round"/>
+
+        </g>
+
+        <!-- Floating heart -->
+        <text class="heart" x="147" y="40"
+              font-size="20" fill="#ff76a5">♥</text>
+
+      </svg>
+    </div>
+
+    <div class="question">
+      Do you like being friends with me, mate?
+    </div>
+
+    <div class="buttons">
+      <button class="btn" onclick="sayYes()">Yes</button>
+      <button class="btn" id="no" onclick="moveNo()">No</button>
+    </div>
+
+  </div>
+
+  <!-- SUCCESS SCREEN -->
+  <div id="success">
+
+    <div class="bear-scene">
+      <svg viewBox="0 0 300 210"
+           xmlns="http://www.w3.org/2000/svg">
+
+        <ellipse cx="150" cy="177" rx="65" ry="35"
+                 fill="#f7e9df"/>
+
+        <!-- Hugging brown bear -->
+        <circle cx="112" cy="55" r="12" fill="#68402f"/>
+        <circle cx="170" cy="55" r="12" fill="#68402f"/>
+        <ellipse cx="141" cy="110" rx="53" ry="55"
+                 fill="#d99b73"
+                 stroke="#754b38" stroke-width="3"/>
+
+        <ellipse cx="123" cy="113" rx="4" ry="5" fill="#59382e"/>
+        <ellipse cx="158" cy="113" rx="4" ry="5" fill="#59382e"/>
+        <ellipse cx="141" cy="127" rx="10" ry="7" fill="#f0c5a1"/>
+        <path d="M135 128 Q141 135 147 128"
+              stroke="#59382e" fill="none" stroke-width="2"/>
+
+        <!-- White bear -->
+        <circle cx="151" cy="66" r="12" fill="#68402f"/>
+        <circle cx="211" cy="66" r="12" fill="#68402f"/>
+
+        <ellipse cx="181" cy="119" rx="52" ry="55"
+                 fill="#fffdfc"
+                 stroke="#555" stroke-width="2"/>
+
+        <ellipse cx="164" cy="120" rx="4" ry="5" fill="#333"/>
+        <ellipse cx="198" cy="120" rx="4" ry="5" fill="#333"/>
+        <ellipse cx="181" cy="133" rx="9" ry="6" fill="#ffc5c5"/>
+
+        <!-- Hugging arms -->
+        <path d="M105 145 Q143 180 180 145"
+              fill="none" stroke="#d99b73"
+              stroke-width="17" stroke-linecap="round"/>
+
+        <path d="M212 145 Q178 180 145 148"
+              fill="none" stroke="#fff"
+              stroke-width="16" stroke-linecap="round"/>
+
+        <text x="135" y="30" font-size="23">💕</text>
+        <text x="85" y="55" font-size="17">♡</text>
+        <text x="220" y="80" font-size="17">♡</text>
+
+      </svg>
+    </div>
+
+    <h2>I knew it! 😍</h2>
+    <p>Best mates forever! 💗</p>
+
+  </div>
+
+</div>
+
+<script>
+
+function sayYes() {
+  document.getElementById("main").style.display = "none";
+  document.getElementById("success").style.display = "block";
+}
+
+function moveNo() {
+  const btn = document.getElementById("no");
+
+  btn.style.position = "fixed";
+
+  const maxX = window.innerWidth - btn.offsetWidth - 15;
+  const maxY = window.innerHeight - btn.offsetHeight - 15;
+
+  btn.style.left = Math.max(10, Math.random() * maxX) + "px";
+  btn.style.top = Math.max(10, Math.random() * maxY) + "px";
+}
+
+</script>
+
+</body>
+</html>
